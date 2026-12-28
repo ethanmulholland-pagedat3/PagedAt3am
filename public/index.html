@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Production SRE field notes: debugging Kubernetes OOMKilled Exit Code 137, CrashLoopBackOff, ephemeral containers, and memory limits at 3 AM." />
+  <link rel="canonical" href="https://pagedat3am.dev" />
+  <meta property="og:title" content="pagedat3am.dev — SRE & Kubernetes Incident Runbooks" />
+  <meta property="og:description" content="Step-by-step production debugging guides for Kubernetes OOMKilled, CrashLoopBackOff, and distributed systems." />
+  <meta property="og:url" content="https://pagedat3am.dev" />
+  <meta property="og:type" content="website" />
+  <title>root@sre-blog:~# Systems, Reliability & Chaos</title>
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <div class="terminal-window">
+    <header class="terminal-header">
+      <div class="window-controls">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="window-title">sre@prod-us-east-1: ~/blog</div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>99.99% UPTIME</span>
+      </div>
+    </header>
+
+    <nav class="terminal-nav" aria-label="Blog navigation">
+      <span class="prompt-user">sre@blog:~$</span>
+      <button class="nav-btn active" data-filter="all">ls -la ./posts</button>
+      <button class="nav-btn" data-filter="kubernetes">--tag=kubernetes</button>
+      <button class="nav-btn" data-cmd="help">--help</button>
+    </nav>
+
+    <main class="terminal-body">
+      <!-- LIST VIEW -->
+      <div id="list-view">
+        <div class="cmd-line">
+          <span class="prompt-user">sre@blog</span>:<span class="path">~/blog</span>$ <span class="cmd" id="current-cmd">ls -lt ./posts</span><span class="cursor"></span>
+        </div>
+
+        <div id="help-output" class="help-box" role="region" aria-label="Available terminal commands">
+          <div class="help-header">
+            <span>GNU bash, version 5.2 — SRE Blog Shell (click a command or type below)</span>
+            <span class="help-close" id="help-close">[close / Esc]</span>
+          </div>
+          <div class="help-row">
+            <span class="help-cmd" data-cmd="ls">ls</span>
+            <span>List all published engineering posts</span>
+          </div>
+          <div class="help-row">
+            <span class="help-cmd" data-cmd="open">open</span>
+            <span>Read the Kubernetes OOMKilled &amp; CrashLoop post</span>
+          </div>
+          <div class="help-row">
+            <span class="help-cmd" data-cmd="kubectl get pods">kubectl get pods</span>
+            <span>Inspect live production pod status</span>
+          </div>
+          <div class="help-row">
+            <span class="help-cmd" data-cmd="clear">clear</span>
+            <span>Dismiss help output and reset terminal view</span>
+          </div>
+        </div>
+
+        <div class="post-list" id="post-container"></div>
+      </div>
+
+      <!-- ARTICLE READER VIEW -->
+      <article id="article-view" class="article-view">
+        <button class="back-btn" id="back-btn">&larr; cd .. (Back to all posts)</button>
+        <div class="article-content" id="article-target"></div>
+      </article>
+    </main>
+
+    <footer class="terminal-footer">
+      <span class="prompt-user">&gt;</span>
+      <input 
+        type="text" 
+        id="cli-input" 
+        class="cli-input" 
+        placeholder="Type 'help', 'ls', 'open', or click the post above..." 
+        aria-label="Terminal command input"
+      />
+    </footer>
+  </div>
+
+  <script type="module" src="./js/terminal.js"></script>
+  <script type="module" src="./js/analytics.js"></script>
+</body>
+</html>
